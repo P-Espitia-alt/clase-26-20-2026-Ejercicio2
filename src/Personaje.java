@@ -3,7 +3,7 @@ public class Personaje {
     private String nombre;
     private int nivel=1;
     private int experiencia=0;
-    private int vida=100;
+    private int vida;
     private boolean vivo=true;
 
     public Personaje() {
@@ -13,7 +13,7 @@ public class Personaje {
         this.nombre = nombre;
         this.nivel = nivel;
         this.experiencia = experiencia;
-        this.vida = vida;
+        this.vida = 100;
         this.vivo = vivo;
     }
 
@@ -62,23 +62,24 @@ public class Personaje {
     @Override
     public String toString() {
         return "Informacion del personaje"+'\n'+
-                "nombre='" + nombre +'\n'+
-                ", nivel=" + nivel +'\n'+
-                ", experiencia=" + experiencia +'\n'+
-                ", vida=" + vida +'\n'+
-                ", vivo=" + vivo;
+                "Nombre= " + nombre +'\n'+
+                "Nivel= " + nivel +'\n'+
+                "Experiencia= " + experiencia +'\n'+
+                "Vida= " + this.vida +'\n'+
+                "Vivo= " + vivo;
     }
 
-    public int ganarExperiencia(){
+    public int ganarExperiencia(int exp){
         System.out.println("↓↓↓ Felicidades acabas de ganar de experiencia ↓↓↓");
-        this.experiencia=(experiencia+25);
+        this.experiencia=(experiencia+exp);
         return experiencia;
     }
 
+    //el usuario no interactua con este directamente, no Scanner
     public int subirNivel(){
         int a= experiencia;
         if (a==50){
-            System.out.println("Felicidades a subido de nivel!!"+ '\'' +
+            System.out.println("Felicidades a subido de nivel!!"+'\n'+
                     "↓↓↓ Su nuevo nivel es ↓↓↓");
             this.nivel=(nivel+1);
             experiencia=0;
@@ -89,23 +90,26 @@ public class Personaje {
         return nivel;
     }
 
-    public int recibirDanio(){
-        if(vida==0){
+    public int recibirDanio(int rD){
+        if(this.vida==0){
+            System.out.println(nombre+" ya esta muerto.");
+            vivo=false;
+        } else if (this.vida==rD) {
+            vida=0;
             System.out.println(nombre+" esta muerto.");
             vivo=false;
-        }else{
-            System.out.println("Daño recibidoo!!"+ '\'' +
+        } else{
+            System.out.println("Daño recibidoo!!"+'\n'+
                     "nuevo nivel de vida ↓↓↓");
-            this.vida=(vida-15);
+            this.vida-=rD;
         }
-        return vida;
+        return this.vida;
     }
 
-    public int curarse(){
-        int cura=20;
-        this.vida=(vida+cura);
+    public int curarse(int cr){
+        this.vida+=cr;
         System.out.println("Curacion recibida, nivel de vida ↓↓↓ ");
-        return vida;
+        return this.vida;
     }
 
     public String mostrarEstado(){
