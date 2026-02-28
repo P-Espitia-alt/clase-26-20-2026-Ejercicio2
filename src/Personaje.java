@@ -1,18 +1,20 @@
 public class Personaje {
 
     private String nombre;
-    private int nivel=1;
-    private int experiencia=0;
+    private int nivel;
+    private int experiencia;
     private int vida;
     private boolean vivo=true;
 
     public Personaje() {
     }
 
+
+
     public Personaje(String nombre) {
         this.nombre = nombre;
-        this.nivel = nivel;
-        this.experiencia = experiencia;
+        this.nivel = 1;
+        this.experiencia = 0;
         this.vida = 100;
         this.vivo = vivo;
     }
@@ -61,31 +63,33 @@ public class Personaje {
 
     @Override
     public String toString() {
-        return "Informacion del personaje"+'\n'+
-                "Nombre= " + nombre +'\n'+
-                "Nivel= " + nivel +'\n'+
-                "Experiencia= " + experiencia +'\n'+
-                "Vida= " + this.vida +'\n'+
-                "Vivo= " + vivo;
+        return ""+'\n'+
+                "Informacion del personaje"+'\n'+
+                "\uD808\uDE2C   Nombre= " + nombre +'\n'+
+                "\uD808\uDED7   Nivel= " + nivel +'\n'+
+                "\uD808\uDF6A   Experiencia= " + experiencia +'\n'+
+                "\uD808\uDEFE  Vida= " + this.vida +'\n'+
+                "\uD808\uDEFE\uD808\uDC00 Vivo= " + vivo+'\n'+
+                "¡Buen Juego! Usuario";
     }
 
     public int ganarExperiencia(int exp){
-        System.out.println("↓↓↓ Felicidades acabas de ganar de experiencia ↓↓↓");
         this.experiencia=(experiencia+exp);
+        System.out.println("¡Felicidades acabas de ganar de experiencia!"+'\n'+
+                " Ingrese a la opcion 3 para subir de nivel a su personaje al tener 50 EXP o mas");
+
         return experiencia;
     }
 
     //el usuario no interactua con este directamente, no Scanner
     public int subirNivel(){
         int a= experiencia;
-        if (a==50){
-            System.out.println("Felicidades a subido de nivel!!"+'\n'+
-                    "↓↓↓ Su nuevo nivel es ↓↓↓");
+        if (a>=50){
+            System.out.println("¡¡Felicidades a subido de nivel!!");
             this.nivel=(nivel+1);
             experiencia=0;
         }else{
-            System.out.println("No a alcanzado el nivel de experiencia necesario"+'\n'+
-                    "↓↓↓ Su nivel actual es ↓↓↓");
+            System.out.println("No a alcanzado el nivel de experiencia necesario -> 50 EXP REQUERIDO");
         }
         return nivel;
     }
@@ -99,8 +103,8 @@ public class Personaje {
             System.out.println(nombre+" esta muerto.");
             vivo=false;
         } else{
-            System.out.println("Daño recibidoo!!"+'\n'+
-                    "nuevo nivel de vida ↓↓↓");
+            System.out.println("¡Daño recibido" +
+                    "!");
             this.vida-=rD;
         }
         return this.vida;
@@ -108,7 +112,7 @@ public class Personaje {
 
     public int curarse(int cr){
         this.vida+=cr;
-        System.out.println("Curacion recibida, nivel de vida ↓↓↓ ");
+        System.out.println("¡Curacion recibida!");
         return this.vida;
     }
 
